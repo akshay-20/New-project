@@ -1,6 +1,6 @@
 # Engineering Copilot — TODO
 
-## Session: 2026-06-26
+## Session: 2026-12-11
 ### Completed
 - Full monorepo scaffold (apps/web, packages/types, packages/db, packages/prompt-engine)
 - Prisma schema with all models
@@ -9,17 +9,15 @@
 - GitHub Actions CI, .env.example, README.md
 
 ### In progress
-- [ ] Make app run locally (next dev working)
-- [ ] Add missing tsconfig.json files
-- [ ] Verify prisma generate passes
-- [ ] Add MIT LICENSE file
-- [ ] Build /demo route
+- [x] Make app run locally (next dev working; verified HTTP 200 at /)
+- [x] Add missing tsconfig.json files (already present in all workspaces)
+- [x] Verify prisma generate passes
+- [x] Add MIT LICENSE file (already present)
+- [x] Build /demo route (public review creation and review view)
 
 ### Next session
-- Build /demo route (no-login entry point for HN launch)
 - Verify next build passes with 0 errors
 - Deploy to Vercel
 
 ### Known issues / blockers
-- apps/web/tsconfig.json is missing — app will not start without it
-- packages/*/tsconfig.json are missing — TS compilation broken
+- Full demo submission requires a configured database, Inngest endpoint, and AI provider key.

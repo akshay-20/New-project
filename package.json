@@ -17,6 +17,7 @@
     "clean": "turbo run clean && rm -rf node_modules"
   },
   "devDependencies": {
+    "eslint": "^8.57.1",
     "@types/node": "^20.0.0",
     "prettier": "^3.3.0",
     "turbo": "^2.10.0",
@@ -26,5 +27,8 @@
     "node": ">=20.0.0",
     "npm": ">=10.0.0"
   },
-  "packageManager": "npm@10.8.2"
+  "packageManager": "npm@10.8.2",
+  "overrides": {
+    "eslint": "^8.57.1"
+  }
 }
