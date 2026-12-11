@@ -11,7 +11,7 @@ const PROVIDERS = [
   { value: 'ollama', label: 'Ollama (local)', models: ['llama3', 'mistral'] },
 ]
 
-export default function NewReviewPage() {
+export default function NewReviewPage({ demo = false }: { demo?: boolean }) {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState<'text' | 'url'>('text')
   const [ticketText, setTicketText] = useState('')
@@ -30,7 +30,7 @@ export default function NewReviewPage() {
     setError('')
 
     try {
-      const res = await fetch('/api/review', {
+      const res = await fetch(`/api/review${demo ? '?demo=1' : ''}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -48,7 +48,7 @@ export default function NewReviewPage() {
       }
 
       const { reviewId } = await res.json()
-      router.push(`/review/${reviewId}`)
+      router.push(demo ? `/demo/${reviewId}` : `/review/${reviewId}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
       setLoading(false)
@@ -58,13 +58,18 @@ export default function NewReviewPage() {
   return (
     <main className="min-h-screen">
       <header className="border-b border-white/5 px-6 py-4">
-        <h1 className="text-xl font-bold">New Engineering Review</h1>
+        <h1 className="text-xl font-bold">{demo ? 'Try Engineering Copilot' : 'New Engineering Review'}</h1>
         <p className="text-sm text-[--text-secondary]">
           Paste your ticket and watch 10 analysis phases run live
         </p>
       </header>
 
       <div className="max-w-3xl mx-auto px-6 py-10">
+        {demo && (
+          <div className="mb-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+            Demo reviews are viewable by anyone with their link. Don’t include confidential or personal information.
+          </div>
+        )}
         <form onSubmit={handleSubmit} className="space-y-6">
 
           {/* ── Input type tabs ── */}

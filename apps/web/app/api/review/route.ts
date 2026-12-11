@@ -36,7 +36,24 @@ export async function POST(req: NextRequest) {
     ? ticketText.slice(0, 80).replace(/\n/g, ' ').trim() + (ticketText.length > 80 ? '…' : '')
     : ticketUrl ?? 'Untitled Review'
 
-  const userId = session?.user?.id ?? 'demo-user'
+  let userId = session?.user?.id
+  if (!userId && isDemo) {
+    const demoUser = await prisma.user.upsert({
+      where: { id: 'demo-user' },
+      create: {
+        id: 'demo-user',
+        email: 'demo@engineering-copilot.local',
+        name: 'Demo User',
+        provider: 'demo',
+      },
+      update: {},
+    })
+    userId = demoUser.id
+  }
+
+  if (!userId) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
 
   const review = await prisma.review.create({
     data: {

@@ -12,6 +12,7 @@ import type { Review } from '@engineering-copilot/types'
 
 interface ReviewDetailClientProps {
   review: any // Prisma type from server
+  demo?: boolean
 }
 
 const STATUS_BADGE: Record<string, { label: string; color: string; icon: any }> = {
@@ -22,7 +23,7 @@ const STATUS_BADGE: Record<string, { label: string; color: string; icon: any }> 
   FAILED: { label: 'Failed', color: 'text-red-400', icon: AlertCircle },
 }
 
-export function ReviewDetailClient({ review: initialReview }: ReviewDetailClientProps) {
+export function ReviewDetailClient({ review: initialReview, demo = false }: ReviewDetailClientProps) {
   const [review, setReview] = useState(initialReview)
   const [polling, setPolling] = useState(false)
   const router = useRouter()
@@ -75,7 +76,7 @@ export function ReviewDetailClient({ review: initialReview }: ReviewDetailClient
       {/* ── Header ── */}
       <header className="sticky top-0 z-40 glass border-b border-white/5 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link href="/dashboard" className="text-[--text-secondary] hover:text-white transition-colors">
+          <Link href={demo ? '/demo' : '/dashboard'} className="text-[--text-secondary] hover:text-white transition-colors">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
