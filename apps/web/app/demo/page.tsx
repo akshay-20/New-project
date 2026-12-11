@@ -1,11 +1,10 @@
 import NewReviewPage from '../review/new/page'
 
 /**
- * /demo — same as /review/new but pre-wired with demo=1 flag.
- * No auth required. Reviews created here are isPublic=true and ephemeral.
+ * Public entry point for trying Engineering Copilot without signing in.
  */
 export default function DemoPage() {
-  return <NewReviewPage />
+  return <NewReviewPage demo />
 }
 
 export const metadata = {
