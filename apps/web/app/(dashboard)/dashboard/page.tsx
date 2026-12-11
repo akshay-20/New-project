@@ -1,6 +1,6 @@
 import { auth } from '../../../auth'
 import { redirect } from 'next/navigation'
-import { prisma } from '@engineering-copilot/db'
+import { prisma, Prisma } from '@engineering-copilot/db'
 import Link from 'next/link'
 import { Plus, Clock, CheckCircle, AlertCircle, Loader2, FileText, ArrowRight } from 'lucide-react'
 
@@ -12,6 +12,18 @@ const STATUS_CONFIG = {
   FAILED: { label: 'Failed', icon: AlertCircle, color: 'text-red-400', spin: false },
 } as const
 
+const REVIEW_SELECT = {
+  id: true,
+  title: true,
+  status: true,
+  aiProvider: true,
+  aiModel: true,
+  createdAt: true,
+  _count: { select: { sections: true } },
+} as const
+
+type DashboardReview = Prisma.ReviewGetPayload<{ select: typeof REVIEW_SELECT }>
+
 export default async function DashboardPage() {
   const session = await auth()
   if (!session?.user?.id) redirect('/login')
@@ -20,15 +32,7 @@ export default async function DashboardPage() {
     where: { userId: session.user.id },
     orderBy: { createdAt: 'desc' },
     take: 50,
-    select: {
-      id: true,
-      title: true,
-      status: true,
-      aiProvider: true,
-      aiModel: true,
-      createdAt: true,
-      _count: { select: { sections: true } },
-    },
+    select: REVIEW_SELECT,
   })
 
   return (
@@ -58,7 +62,7 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="space-y-3">
-            {reviews.map((review) => {
+            {reviews.map((review: DashboardReview) => {
               const cfg = STATUS_CONFIG[review.status]
               const Icon = cfg.icon
               return (
