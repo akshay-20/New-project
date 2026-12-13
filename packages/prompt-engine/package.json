@@ -18,15 +18,15 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^0.0.39",
+    "@ai-sdk/google": "^1.0.0",
+    "@ai-sdk/openai": "^0.0.42",
     "@engineering-copilot/types": "*",
     "ai": "^3.2.0",
-    "@ai-sdk/anthropic": "^0.0.39",
-    "@ai-sdk/openai": "^0.0.42",
-    "@ai-sdk/google": "^1.0.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {
     "typescript": "^5.4.0",
-    "vitest": "^1.6.0"
+    "vitest": "^1.6.1"
   }
 }

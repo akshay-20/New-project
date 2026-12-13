@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '../../../auth'
 import { prisma } from '@engineering-copilot/db'
 import { inngest } from '../../lib/inngest'
+import { fetchJiraIssue, formatJiraIssueForPrompt, extractJiraKey } from '../../lib/jira'
 import { z } from 'zod'
 
 const CreateReviewSchema = z.object({
@@ -31,10 +32,35 @@ export async function POST(req: NextRequest) {
 
   const { ticketText, ticketUrl, repoContext, aiProvider, aiModel } = parsed.data
 
-  // Derive a title from the ticket content
-  const title = ticketText
-    ? ticketText.slice(0, 80).replace(/\n/g, ' ').trim() + (ticketText.length > 80 ? '…' : '')
-    : ticketUrl ?? 'Untitled Review'
+  // If a Jira/ADO URL is given, attempt to fetch the ticket content
+  let resolvedTicketText = ticketText
+  let title: string
+
+  if (ticketUrl && !resolvedTicketText) {
+    // Try fetching from Jira if it looks like a Jira URL
+    const isJiraUrl = /atlassian\.net|\/browse\/[A-Z]+-\d+/i.test(ticketUrl)
+    if (isJiraUrl && extractJiraKey(ticketUrl)) {
+      try {
+        const issue = await fetchJiraIssue(ticketUrl)
+        resolvedTicketText = formatJiraIssueForPrompt(issue)
+        title = `${issue.key}: ${issue.summary}`
+      } catch (err) {
+        // Jira fetch failed — proceed with just the URL in the prompt
+        console.warn('Jira fetch failed, proceeding with URL:', err instanceof Error ? err.message : err)
+        resolvedTicketText = `Ticket URL: ${ticketUrl}\n\n(Could not fetch ticket content — please add Jira credentials to .env.local)`
+        title = ticketUrl
+      }
+    } else {
+      // Non-Jira URL: embed it in the text for the AI
+      resolvedTicketText = `Ticket URL: ${ticketUrl}`
+      title = ticketUrl
+    }
+  } else {
+    // Derive a title from the pasted ticket text
+    title = resolvedTicketText
+      ? resolvedTicketText.slice(0, 80).replace(/\n/g, ' ').trim() + (resolvedTicketText.length > 80 ? '…' : '')
+      : ticketUrl ?? 'Untitled Review'
+  }
 
   let userId = session?.user?.id
   if (!userId && isDemo) {
@@ -59,7 +85,7 @@ export async function POST(req: NextRequest) {
     data: {
       userId,
       title,
-      ...(ticketText !== undefined && { ticketText }),
+      ...(resolvedTicketText !== undefined && { ticketText: resolvedTicketText }),
       ...(ticketUrl !== undefined && { ticketUrl }),
       ...(repoContext !== undefined && { repoContext }),
       aiProvider,
