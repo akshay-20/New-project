@@ -1,6 +1,6 @@
 # Engineering Copilot — TODO
 
-## Session: 2026-12-11
+## Session: 2026-12-13
 
 ### ✅ Completed (100%)
 - [x] Full monorepo scaffold (apps/web + apps/cli, 3 packages)
@@ -15,28 +15,29 @@
 - [x] 28-section review generator (Executive Summary → Sign-Off Checklist)
 - [x] Multi-AI provider support (Anthropic, OpenAI, Google, Ollama)
 - [x] Section editing UI + API (userContent, editedByUser, editedAt)
-- [x] **TypeScript type-check: 100% passing** ✓
-- [x] **Real PDF export via Puppeteer** (with fallback)
-- [x] **Jira URL fetching** (REST API + ADF text extraction)
-- [x] **CLI app** (`npx engineering-copilot analyze / export`)
-- [x] **Test suite** (22 tests: phases, providers, sections, Jira, orchestration)
+- [x] TypeScript type-check: 100% passing ✓
+- [x] Real PDF export via Puppeteer (with graceful fallback)
+- [x] Jira URL fetching (REST API + ADF text extraction)
+- [x] CLI app (`npx engineering-copilot analyze / export`)
+- [x] Test suite (22 tests: phases, providers, sections, Jira, orchestration)
 - [x] Export to Markdown, PDF, Jira Comment, ADO Comment
 - [x] Demo mode (no login required, public reviews)
-- [x] README.md, CONTRIBUTING.md, .env.example
-- [x] MIT LICENSE
+- [x] README.md, CONTRIBUTING.md, .env.example, MIT LICENSE
+- [x] tsconfig.json present in all workspaces
+- [x] prisma generate passing
+- [x] next build passing (0 errors)
 
-### 🎯 Next Steps (Optional Enhancements)
-- [ ] Verify `next build` completes with 0 errors (currently passing with warnings)
+### 🎯 Optional Enhancements (Future)
 - [ ] Deploy to Vercel
-- [ ] Real-time streaming (WebSockets / SSE for phase updates as they complete)
-- [ ] VS Code extension (`apps/vscode-ext/`)
-- [ ] GitHub Issues / Linear / ADO Work Items integration (beyond Jira)
-- [ ] Vercel Blob storage for PDF exports (currently in-memory)
-- [ ] Additional tests for API routes + Inngest functions
-- [ ] Authentication with Google OAuth (currently only GitHub)
-- [ ] User settings page (default AI provider, theme, etc.)
+- [ ] Real-time streaming (SSE/WebSockets for live phase updates)
+- [ ] VS Code extension (apps/vscode-ext/)
+- [ ] GitHub Issues / Linear / ADO Work Items integration
+- [ ] Vercel Blob storage for PDF exports
+- [ ] Additional API route tests + Inngest function tests
+- [ ] Google OAuth (currently GitHub only)
+- [ ] User settings page (default AI provider, theme)
 
 ### Known Limitations
-- Full demo submission requires DATABASE_URL, Inngest keys, and an AI provider key
-- PDF generation requires Chrome/Chromium installed locally (or @sparticuz/chromium on Vercel)
-- Jira integration requires JIRA_EMAIL, JIRA_API_TOKEN, and JIRA_BASE_URL env vars
+- Full demo requires DATABASE_URL, Inngest keys, and an AI provider key
+- PDF generation requires Chrome/Chromium locally (or @sparticuz/chromium on Vercel)
+- Jira integration requires JIRA_EMAIL, JIRA_API_TOKEN, JIRA_BASE_URL env vars

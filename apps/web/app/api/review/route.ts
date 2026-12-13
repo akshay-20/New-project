@@ -61,7 +61,6 @@ export async function POST(req: NextRequest) {
       ? resolvedTicketText.slice(0, 80).replace(/\n/g, ' ').trim() + (resolvedTicketText.length > 80 ? '…' : '')
       : ticketUrl ?? 'Untitled Review'
   }
-
   let userId = session?.user?.id
   if (!userId && isDemo) {
     const demoUser = await prisma.user.upsert({
