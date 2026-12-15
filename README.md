@@ -10,6 +10,7 @@ Give the agent an incident (an Azure DevOps work item, a CubeAPM alert, or a man
 
 ## Table of contents
 
+- [Implementation plan](#implementation-plan)
 - [Goals](#goals)
 - [Architecture](#architecture)
 - [MCP servers](#mcp-servers)
@@ -24,6 +25,10 @@ Give the agent an incident (an Azure DevOps work item, a CubeAPM alert, or a man
 - [Repository status](#repository-status)
 - [Contributing](#contributing)
 - [License](#license)
+
+## Implementation plan
+
+Starting the build? Read **[docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)**. It covers the Python + FastAPI backend decision, repo layout, data model, API, milestones and task checklists.
 
 ## Goals
 
