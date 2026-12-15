@@ -1,0 +1,31 @@
+{
+  "name": "engineering-copilot",
+  "version": "0.0.1",
+  "description": "CLI for Engineering Copilot — 10-phase pre-coding analysis",
+  "license": "MIT",
+  "bin": {
+    "engineering-copilot": "./dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@engineering-copilot/prompt-engine": "*",
+    "@engineering-copilot/types": "*",
+    "commander": "^12.1.0",
+    "ora": "^8.1.1",
+    "chalk": "^5.4.1",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

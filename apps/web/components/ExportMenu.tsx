@@ -37,8 +37,26 @@ export function ExportMenu({ reviewId }: ExportMenuProps) {
         a.click()
         URL.revokeObjectURL(url)
       } else if (format === 'PDF') {
-        const { url } = await res.json()
-        window.open(url, '_blank')
+        const contentType = res.headers.get('content-type') ?? ''
+        if (contentType.includes('application/pdf')) {
+          // Real PDF from Puppeteer
+          const pdfBlob = await res.blob()
+          const pdfUrl = URL.createObjectURL(pdfBlob)
+          const a = document.createElement('a')
+          a.href = pdfUrl
+          a.download = `engineering-review-${reviewId.slice(0, 8)}.pdf`
+          a.click()
+          URL.revokeObjectURL(pdfUrl)
+        } else {
+          // Fallback: open print dialog with formatted content
+          const { content } = await res.json()
+          const printWindow = window.open('', '_blank')
+          if (printWindow) {
+            printWindow.document.write(`<pre style="font-family:sans-serif;padding:40px;max-width:900px;margin:auto;white-space:pre-wrap">${content.replace(/</g, '&lt;')}</pre>`)
+            printWindow.document.close()
+            printWindow.print()
+          }
+        }
       } else {
         const { content } = await res.json()
         await navigator.clipboard.writeText(content)
